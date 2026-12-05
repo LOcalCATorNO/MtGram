@@ -1,0 +1,2 @@
+# MtGram promotional website
+Independent visual identity, not a desktop interface reference. Static HTML, CSS, JS and a procedural WebGL sculpture. Open index.html or serve this directory with a static HTTP server. Features are labelled as planned. No Telegram connection, no user data collection. Reduced-motion mode supported.
