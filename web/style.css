@@ -10,3 +10,12 @@
 @media(max-width:850px){.top{grid-template-columns:1fr 1fr;padding:0 5vw;height:60px}.top nav{display:none}.stage{inset:60px -15% 28% -10%;opacity:.8}.intro{align-items:end;min-height:950px;padding-bottom:100px}.introcopy{max-width:100%}.stage-index{right:18%}.motion,.studio{grid-template-columns:1fr;gap:35px;align-content:center}.chapter{padding:95px 5vw 75px}.material{height:440px}.bottomline span:last-child{display:none}.future footer{flex-wrap:wrap}.featurepanel{min-height:340px}.note{left:5vw;right:5vw}.introcopy h1{font-size:clamp(58px,12vw,105px)}}
 @media(max-width:460px){.intro{min-height:850px}.stage{inset:55px -30% 39% -25%}.stage-index span{display:none}.material{min-height:340px;height:340px}.glass{min-width:145px}.featuretabs button span{font-size:11px}.futuremark{top:12%}.overline{font-size:9px}.future footer{font-size:9px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.js .line{clip-path:none;transform:none}}
+/* Continuous scroll choreography: camera angle changes with section progress,
+   independent of reveal timing. Keep text readable and allow reduced motion. */
+@media(min-width:851px) and (prefers-reduced-motion:no-preference){
+ .chapter{perspective:1300px;perspective-origin:50% 50%}
+ .intro .stage{transform:translate3d(calc(var(--departure,0)*90px),calc(var(--departure,0)*-70px),0) rotateY(calc(var(--departure,0)*-18deg));transform-origin:75% 50%}
+ .motion .material{transform:translate3d(calc(var(--approach,0)*80px),calc(var(--approach,0)*90px),0) rotateY(calc(var(--approach,0)*-24deg)) rotateX(calc(var(--approach,0)*12deg));transform-origin:70% 50%}
+ .studio .featurelab{transform:translate3d(calc(var(--approach,0)*-65px),calc(var(--approach,0)*100px),0) rotateY(calc(var(--approach,0)*18deg));transform-origin:15% 50%}
+ .futuremark{transform:translate3d(calc(var(--approach,0)*160px),calc(var(--approach,0)*100px),0) rotate(calc(-14deg + var(--approach,0)*25deg))}
+}

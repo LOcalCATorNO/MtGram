@@ -43,3 +43,8 @@ reduce.addEventListener('change',()=>{stop();start()});
 addEventListener('pointermove',e=>{if(reduce.matches)return;x=e.clientX/innerWidth*2-1;y=e.clientY/innerHeight*2-1},{passive:true});
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();stop();document.documentElement.classList.add('no-gl')});size();start()}
 try{sculpture()}catch(e){document.documentElement.classList.add('no-gl');console.warn('Sculpture fallback',e)}
+
+let scrollFrame=0;
+function cameraFrame(){scrollFrame=0;if(reduce.matches)return;const vh=innerHeight;for(const s of sections){const top=s.getBoundingClientRect().top;const clamp=v=>Math.max(0,Math.min(1,v));s.style.setProperty('--approach',clamp(top/vh));s.style.setProperty('--departure',clamp(-top/vh));}}
+function queueCamera(){if(!scrollFrame)scrollFrame=requestAnimationFrame(cameraFrame)}
+addEventListener('scroll',queueCamera,{passive:true});addEventListener('resize',queueCamera);reduce.addEventListener('change',queueCamera);queueCamera();
