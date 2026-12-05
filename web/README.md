@@ -1,2 +1,3 @@
-# MtGram promotional website
-Independent visual identity, not a desktop interface reference. Static HTML, CSS, JS and a procedural WebGL sculpture. Open index.html or serve this directory with a static HTTP server. Features are labelled as planned. No Telegram connection, no user data collection. Reduced-motion mode supported.
+# MtGram promotional website v2
+Separate from desktop/. Cinematic hero with Mixkit stock footage, GSAP ScrollTrigger pinned horizontal sequence, conceptual product demonstrations (not client screenshots). Live 7TV global set is an external API; compare is a simulation using two image resolutions; text examples are predetermined. Reduced motion and mobile use normal scrolling. External media can fail; browser validation pending.
+References: https://gsap.com/docs/v3/Plugins/ScrollTrigger/ ; https://tympanus.net/codrops/2026/07/15/the-architecture-behind-trionn-coordinating-gsap-three-js-lenis-and-web-audio/ ; https://mixkit.co/free-stock-video/ink-swirling-in-blue-tones-underwater-229/ . Stock video free license on item page; direct CDN playback not yet verified. Photo from Unsplash ID photo-1470770841072-f978cf4d019e.
