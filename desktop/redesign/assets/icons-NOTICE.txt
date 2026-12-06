@@ -1,0 +1,3 @@
+Vector controls use adapted path geometry from Lucide Icons and Contributors.
+The upstream Lucide and Feather notices are preserved at ../../motionlab/icons/LICENSE.
+Original MtGram prototype geometry and its interpolation are implemented in Glyph.qml.

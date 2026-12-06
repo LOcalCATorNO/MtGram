@@ -1,4 +1,18 @@
-# MtGram Motion Lab
+# MtGram Desktop
+
+Клиент MtGram и Motion Lab собираются отдельными целями. Клиент использует Rust 1.100.1, Tokio, CXX-Qt 0.10.0, Qt 6.12.1, SQLite и JSON-интерфейс TDLib.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\desktop\setup-client.ps1 -BuildTdLib
+```
+
+Скрипт использует локальный Qt SDK из `setup-motion-lab.ps1` и MSBuild из `D:/VS`. Ключ `-FetchOnly` скачивает Cargo-зависимости, CXX-Qt CMake и Corrosion в рабочую папку. После этого сборка клиента без `-BuildTdLib` использует этот кэш. Для TDLib скрипт собирает `tdjson.dll` на закреплённом коммите официального проекта и кладёт его зависимости рядом с EXE.
+
+Для входа задайте `MTGRAM_API_ID` и `MTGRAM_API_HASH` в обычном PowerShell и запустите `desktop/out/telegram-client-portable/mtgram.exe` из этой же оболочки. Если TDLib собрана отдельно, укажите её абсолютный путь в `MTGRAM_TDLIB_DLL`. Сессия хранится в `%LOCALAPPDATA%/MtGram`. `MTGRAM_TEST_DC=1` включает отдельный тестовый контур. [Получение Telegram API ID](https://core.telegram.org/api/obtaining_api_id)
+
+Состояние клиента и оставшиеся модули перечислены в [FEATURES](FEATURES.md), варианты интерфейса описаны в [DESIGN](DESIGN.md), а хореография в [MOTION](MOTION.md).
+
+## Motion Lab
 
 Нативная лаборатория эффектов для Windows x64. Требуются MSVC с Windows SDK, CMake 3.24 или новее и Qt 6.12 с Qt Quick, Qt SVG и Qt Shader Tools. Автоматическая сборка использует Qt 6.12.1. Иконки взяты из Lucide, лицензия включена в [ресурсы](motionlab/icons/LICENSE).
 

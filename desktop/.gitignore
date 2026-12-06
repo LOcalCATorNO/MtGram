@@ -1,3 +1,6 @@
 /out/
 /.qt/
 /CMakeUserPresets.json
+/client/target/
+/.env
+/.env.*

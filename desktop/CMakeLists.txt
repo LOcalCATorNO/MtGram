@@ -7,6 +7,11 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 include(CTest)
 option(MTGRAM_BUILD_MOTION_LAB "Build the Qt Quick Motion Lab" ON)
+set(mtgram_client_default OFF)
+if("$ENV{GITHUB_ACTIONS}" STREQUAL "true")
+    set(mtgram_client_default ON)
+endif()
+option(MTGRAM_BUILD_CLIENT "Build the Rust Telegram client" ${mtgram_client_default})
 
 add_library(mtgram_motion STATIC motion/Spring.cpp)
 target_include_directories(mtgram_motion PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/motion")
@@ -17,8 +22,15 @@ if(BUILD_TESTING)
     add_test(NAME motion.spring COMMAND spring_test)
 endif()
 
-if(MTGRAM_BUILD_MOTION_LAB)
+if(MTGRAM_BUILD_MOTION_LAB OR MTGRAM_BUILD_CLIENT)
     find_package(Qt6 6.12 REQUIRED COMPONENTS Quick Qml Svg ShaderTools)
     qt_standard_project_setup(REQUIRES 6.12)
+endif()
+
+if(MTGRAM_BUILD_MOTION_LAB)
     add_subdirectory(motionlab)
+endif()
+
+if(MTGRAM_BUILD_CLIENT)
+    add_subdirectory(client)
 endif()
